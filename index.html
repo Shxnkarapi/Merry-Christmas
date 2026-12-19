@@ -1,0 +1,253 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Part</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #D8BFD8;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      color: #222222;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #333333;
+      border-radius: 12px;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    #intro-box p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+
+    #puzzle-box {
+      display: none;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: bold;
+      color: #666666;
+      margin-bottom: 6px;
+    }
+
+    .progress {
+      height: 6px;
+      background-color: #e6e6e6;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      width: 33.33%;
+      height: 100%;
+      background-color: #8a6d9c;
+      transition: width 0.4s ease;
+    }
+
+    .word-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .word {
+      padding: 8px 12px;
+      background-color: #f5eff7;
+      border: 1px solid #c9b5d1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .question {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #333333;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #333333;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #feedback {
+      font-size: 13px;
+      text-align: center;
+      margin: 10px 0 0;
+      min-height: 18px;
+    }
+
+    #reveal {
+      display: none;
+      text-align: center;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div id="intro-box">
+      <p>
+        This last part is specifically picked for you. You're tasked to figure out what is the connection between the words and what is the uniting thought they point to.
+      </p>
+      <button id="start-btn">Begin</button>
+    </div>
+
+    <div id="puzzle-box">
+      <div class="progress-label">
+        <span>PROGRESS</span>
+        <span id="step-count">01 / 03</span>
+      </div>
+      <div class="progress">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="word-box" class="word-box"></div>
+
+      <p id="question" class="question"></p>
+      <input type="text" id="answer" placeholder="Enter Answer: " autocomplete="off">
+      <button id="submit">Confirm</button>
+      <p id="feedback"></p>
+    </div>
+
+    <div id="reveal">
+       <p>
+        Merry Christmas Cie!, narating mo na rin yung dulo sawakas HAHAHAHA anyways, I'm very much grateful na nakilala kita and naging kaibigan na rin, no amount of words can express how grateful I am that you came in my life—meeting you was probably the best thing that happened this year. I know that times had been tough for you, but you are one of the strongest people I've met (besides me :P). No matter how hard or how easy next year will be, remember to always keep being you, being happy, being the kind-hearted soul you are and don't ever think that the world is against you, because you have us your friends, and again Merry Christmas and Happy New Year to you<br><br><span style="opacity: 0.075">0xAFBDBAA8A9<br>(all #-6)</span></p>
+    </div>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        step: "01 / 03",
+        progress: "33.33%",
+        words: ["Judgment", "Adjust", "Change", "Accepted"],
+        question: "What is the title behind these words?",
+        answers: ["thecostoffittingin"]
+      },
+      {
+        step: "02 / 03",
+        progress: "66.66%",
+        words: ["Storms", "Closure", "Scattered", "Gardens"],
+        question: "What is the title behind these words?",
+        answers: ["thequietartofhealing"]
+      },
+      {
+        step: "03 / 03",
+        progress: "100%",
+        words: ["Haze", "Gloom", "Friend", "Mine"],
+        question: "What is the title behind these words?",
+        answers: ["fallingforyou", "fallingforyouby1975"]
+      }
+    ];
+
+    let currentStage = 0;
+
+    const introBox = document.getElementById("intro-box");
+    const startBtn = document.getElementById("start-btn");
+    const stepCount = document.getElementById("step-count");
+    const progressFill = document.getElementById("progress-fill");
+    const wordBox = document.getElementById("word-box");
+    const question = document.getElementById("question");
+    const answer = document.getElementById("answer");
+    const submit = document.getElementById("submit");
+    const feedback = document.getElementById("feedback");
+    const puzzleBox = document.getElementById("puzzle-box");
+    const reveal = document.getElementById("reveal");
+
+    startBtn.addEventListener("click", () => {
+      introBox.style.display = "none";
+      puzzleBox.style.display = "block";
+      loadStage(0);
+      answer.focus();
+    });
+
+    function loadStage(index) {
+      const stage = stages[index];
+      stepCount.textContent = stage.step;
+      progressFill.style.width = stage.progress;
+      question.textContent = stage.question;
+      answer.value = "";
+      feedback.textContent = "";
+
+      wordBox.innerHTML = stage.words
+        .map(word => `<span class="word">${word}</span>`)
+        .join("");
+    }
+
+    function checkAnswer() {
+      const clean = answer.value.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+      const validAnswers = stages[currentStage].answers;
+
+      if (!validAnswers.includes(clean)) {
+        feedback.textContent = "Try Again?";
+        feedback.style.color = "#b00020";
+        return;
+      }
+
+      currentStage++;
+
+      if (currentStage < stages.length) {
+        loadStage(currentStage);
+        answer.focus();
+      } else {
+        puzzleBox.style.display = "none";
+        reveal.style.display = "block";
+      }
+    }
+
+    submit.addEventListener("click", checkAnswer);
+    answer.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        checkAnswer();
+      }
+    });
+  </script>
+
+</body>
+</html>
